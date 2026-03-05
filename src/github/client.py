@@ -9,6 +9,7 @@ class GitHubClient:
             base_url=base_url,
             headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
             timeout=30.0,
+            follow_redirects=True,
         )
 
     async def get(self, path: str, params: Optional[Dict[str, Any]] = None) -> httpx.Response:
